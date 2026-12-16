@@ -77,14 +77,18 @@ This is the brain of Spring.
 Basic container.  
 Ex:
 ```java
-BeanFactory factory;
+BeanFactory factory = new XmlBeanFactory(...);
+
+Bean is created when requested. 
+    factory.getBean("car");
 ```  
-Lazy loading.  
-Bean created only when needed.  
+  
+
+- Lazy loading: Lazy Initialization means that a bean is created only when it is requested for the first time, not when the container starts.
 
 2. ApplicationContext:  
-Most commonly used.  
-Ex:
+Most commonly used. Here, beans are usually created at startup.   
+Ex:   
 ```java
 ApplicationContext context;
 ```  
