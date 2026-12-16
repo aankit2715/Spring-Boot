@@ -388,8 +388,10 @@ It tells Spring:
 	- Write return value directly to HTTP response body.  
 So, @RestController is equivalent to: @Controller and @ResponseBody  
 
-# 5. Bean Scopes:
-- **Singleton (By default):** Only one object.  
+# 5. Bean Scopes:  
+Does Spring create a new object every time we request a bean, or does it reuse the existing object? This is decided by Bean Scope.  
+
+- **Singleton (By default):** Singleton means Spring creates only one instance of a particular bean definition within a Spring Container.    
 Ex:
 ```java
 @Component
@@ -403,13 +405,18 @@ Engine e2 = context.getBean(Engine.class);
 if(e1 == e2) output: ture
 ```  
 
-- **Prototype:** New object every request.  
+- **Prototype:** Spring creates a new bean instance every time that bean is requested from the container. 
 Ex:
 ```java
 @Component
 @Scope("prototype")
 public class Engine {
 }
+
+Engine e1 = context.getBean(Engine.class);
+Engine e2 = context.getBean(Engine.class);
+ 
+if(e1 == e2) output: false
 ```
 
 - **Request Scope:** One bean per HTTP request.  
