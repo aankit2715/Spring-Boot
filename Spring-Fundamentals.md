@@ -160,6 +160,12 @@ public class Car {
 }
 ```  
 
+# What does @Autowired do here?  
+
+**@Autowired tells the Spring Container:**  
+  "When creating the Car bean, find an Engine bean and pass it to this setter method."  
+Without @Autowired, Spring won't know that this setter should be used for dependency injection.
+
 **What happens internally?**  
 Spring roughly does:  
 ```java
