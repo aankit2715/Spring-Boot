@@ -476,7 +476,7 @@ Car car = new Car();
 car.engine = engine;
 ```  
 
-- **The Problem: Multiple Beans**  
+# The Problem: Multiple Beans  
 Ex: Payment Gateway Integration  
 
 Suppose your application supports multiple payment gateways.  
@@ -777,7 +777,7 @@ Internally:
 
 equals:
 ```java
-@Configuration
+@Configuration: It tells Spring: "This class contains instructions for creating and configuring objects."
 @EnableAutoConfiguration
 @ComponentScan
 ```  
