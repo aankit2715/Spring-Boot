@@ -102,6 +102,18 @@ is usually represented using Model classes.
 
 - **DispatcherServlet (Heart of Spring MVC):** This is the Front Controller. All requests first come here. And it decides Which controller should handle request?  
 
+It acts as a central entry point for HTTP requests and routes them to the appropriate controller methods.  
+
+Imagine you have three APIs:  
+```java
+GET /employees
+POST /employees
+GET /students
+```java  
+
+1. **Spring MVC:** We traditionally configure and register DispatcherServlet ourselves.  
+2. **Spring Boot:** Spring Boot automatically configures and registers it when using Spring MVC with the appropriate dependencies
+
 Example: Let's build a small application.  
 
 **Model:**  
